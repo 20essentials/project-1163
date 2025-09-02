@@ -1,0 +1,42 @@
+<script>
+  import p5 from 'p5';
+
+  const sketch = (p: p5) => {
+    let xStart = 0;
+    let yStart = 0;
+
+    const xInc = 0.01;
+    const yInc = 0.01;
+    const step = 16; // tamaño de bloque: prueba 4, 6, 8, etc.
+
+    p.setup = () => {
+      p.createCanvas(p.windowWidth, p.windowHeight);
+      p.noStroke();
+    };
+
+    p.draw = () => {
+      let yoff = yStart;
+
+      for (let y = 0; y < p.height; y += step) {
+        let xoff = xStart;
+        for (let x = 0; x < p.width; x += step) {
+          const r = p.noise(xoff, yoff) * 255;
+          p.fill(r);
+          p.rect(x, y, step, step);
+
+          xoff += xInc;
+        }
+        yoff += yInc;
+        xStart += 0.001;
+      }
+
+      yStart += 0.1;
+    };
+
+    p.windowResized = () => {
+      p.resizeCanvas(p.windowWidth, p.windowHeight);
+    };
+  };
+
+  new p5(sketch);
+</script>
